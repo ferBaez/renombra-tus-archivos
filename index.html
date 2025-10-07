@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO Meta Tags -->
-    <title data-translate-key="pageTitle">Renombrador de Archivos en Lote | Herramienta Gratuita</title>
-    <meta name="description" content="Renombra múltiples archivos en lote de forma rápida y sencilla. Sube tus archivos, define un nuevo patrón de nombre y descárgalos en un archivo .zip al instante. Herramienta gratuita y en línea.">
-    <meta name="keywords" content="renombrar archivos, renombrador en lote, cambiar nombre archivos, herramienta online, gratis, batch file renamer, rename files, online tool, free, Hitster Ai">
+    <title data-translate-key="pageTitle">Renombrador de Archivos PRO | Herramienta Avanzada</title>
+    <meta name="description" content="Herramienta avanzada para renombrar archivos en lote. Define patrones, numera secuencias, busca y reemplaza texto, añade prefijos/sufijos, y cambia a mayúsculas/minúsculas. Descarga un .zip al instante.">
+    <meta name="keywords" content="renombrar archivos, renombrador en lote, cambiar nombre archivos, buscar y reemplazar, añadir prefijo, añadir sufijo, cambiar mayúsculas, herramienta online, gratis, batch file renamer, find and replace, add prefix, add suffix, change case, Hitster Ai">
     <meta name="author" content="Hitster Ai">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://hitster.ai/renombrador-archivos">
@@ -15,118 +15,56 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hitster.ai/renombrador-archivos">
-    <meta property="og:title" content="Renombrador de Archivos en Lote | Herramienta Gratuita y Rápida">
-    <meta property="og:description" content="Ahorra tiempo renombrando todos tus archivos a la vez. Sube, personaliza y descarga un .zip con tus archivos organizados.">
-    <meta property="og:image" content="https://placehold.co/1200x630/171717/d4d4d4?text=Renombrador%0Ade%0AArchivos">
+    <meta property="og:title" content="Renombrador de Archivos PRO | Herramienta Avanzada y Gratuita">
+    <meta property="og:description" content="Renombrador de archivos avanzado: numera, busca y reemplaza, añade prefijos y más. Sube, personaliza y descarga un .zip con tus archivos organizados al instante.">
+    <meta property="og:image" content="https://placehold.co/1200x630/171717/d4d4d4?text=Renombrador%0APro">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://hitster.ai/renombrador-archivos">
-    <meta property="twitter:title" content="Renombrador de Archivos en Lote | Herramienta Gratuita y Rápida">
-    <meta property="twitter:description" content="Ahorra tiempo renombrando todos tus archivos a la vez. Sube, personaliza y descarga un .zip con tus archivos organizados.">
-    <meta property="twitter:image" content="https://placehold.co/1200x630/171717/d4d4d4?text=Renombrador%0Ade%0AArchivos">
+    <meta property="twitter:title" content="Renombrador de Archivos PRO | Herramienta Avanzada y Gratuita">
+    <meta property="twitter:description" content="Renombrador de archivos avanzado: numera, busca y reemplaza, añade prefijos y más. Sube, personaliza y descarga un .zip con tus archivos organizados al instante.">
+    <meta property="twitter:image" content="https://placehold.co/1200x630/171717/d4d4d4?text=Renombrador%0APro">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- JSZip Library for creating zip files -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- SortableJS for drag-and-drop -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
     
     <style>
         /* Custom styles */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .file-input-container {
-            transition: background-color 0.2s ease-in-out;
-        }
-        .file-input-container.drag-over {
-            background-color: #404040; /* neutral-700 */
-        }
-        #file-input {
-            display: none;
-        }
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #3b82f6;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        /* Custom dropdown styles */
-        #language-button.open .fa-chevron-down {
-            transform: rotate(180deg);
-        }
-        .fa-chevron-down {
-            transition: transform 0.2s ease-in-out;
-        }
-        /* Modal scrollbar styling */
-        .modal-content::-webkit-scrollbar {
-            width: 8px;
-        }
-        .modal-content::-webkit-scrollbar-track {
-            background: #262626; /* neutral-800 */
-        }
-        .modal-content::-webkit-scrollbar-thumb {
-            background-color: #525252; /* neutral-600 */
-            border-radius: 10px;
-            border: 2px solid #262626; /* neutral-800 */
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .file-input-container { transition: background-color 0.2s ease-in-out; }
+        .file-input-container.drag-over { background-color: #404040; }
+        #file-input { display: none; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #3b82f6; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #language-button.open .fa-chevron-down { transform: rotate(180deg); }
+        .fa-chevron-down { transition: transform 0.2s ease-in-out; }
+        .modal-content::-webkit-scrollbar { width: 8px; }
+        .modal-content::-webkit-scrollbar-track { background: #262626; }
+        .modal-content::-webkit-scrollbar-thumb { background-color: #525252; border-radius: 10px; border: 2px solid #262626; }
+        .sortable-ghost { opacity: 0.4; background: #2d3748; }
+        .drag-handle { cursor: grab; }
+        .drag-handle:active { cursor: grabbing; }
+        /* Transitions */
+        .transition-height { transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out; }
+        .file-row { transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
 
-        /* Responsive table styles for mobile */
         @media (max-width: 767px) {
-            .responsive-table thead {
-                display: none;
-            }
-            .responsive-table tr {
-                display: block;
-                margin-bottom: 1rem;
-                border-bottom: 2px solid #404040; /* neutral-700 */
-                padding-bottom: 1rem;
-                position: relative; /* For positioning the remove button */
-            }
-            .responsive-table tr:last-child {
-                border-bottom: 0;
-                 margin-bottom: 0;
-                 padding-bottom: 0;
-            }
-            .responsive-table td {
-                display: block;
-                text-align: right;
-                padding-left: 50%;
-                position: relative;
-                padding-top: 0.5rem;
-                padding-bottom: 0.5rem;
-            }
-            .responsive-table td:not(.actions-cell) {
-                padding-right: 2.5rem; /* Make space for remove button */
-            }
-            .responsive-table td::before {
-                content: attr(data-label);
-                position: absolute;
-                left: 0;
-                width: 45%;
-                padding-left: 0.5rem;
-                font-weight: bold;
-                text-align: left;
-                white-space: nowrap;
-            }
-            .responsive-table .actions-cell {
-                position: absolute;
-                top: 50%;
-                right: 0.5rem;
-                transform: translateY(-50%);
-                padding: 0;
-                width: auto;
-            }
-            .responsive-table .actions-cell::before {
-                content: none; /* No label for the actions cell */
-            }
+            .responsive-table thead { display: none; }
+            .responsive-table tr { display: block; margin-bottom: 1rem; border-bottom: 2px solid #404040; padding-bottom: 1rem; position: relative; }
+            .responsive-table tr:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+            .responsive-table td { display: block; text-align: right; padding-left: 50%; position: relative; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+            .responsive-table td:not(.actions-cell):not(.drag-cell) { padding-right: 2.5rem; }
+            .responsive-table td::before { content: attr(data-label); position: absolute; left: 0; width: 45%; padding-left: 0.5rem; font-weight: bold; text-align: left; white-space: nowrap; }
+            .responsive-table .actions-cell { position: absolute; top: 50%; right: 0.5rem; transform: translateY(-50%); padding: 0; width: auto; }
+            .responsive-table .actions-cell::before, .responsive-table .drag-cell::before { content: none; }
+            .responsive-table .drag-cell { position: absolute; top: 50%; left: 0.5rem; transform: translateY(-50%); width: auto; text-align: left; padding: 0; }
         }
     </style>
 
@@ -135,30 +73,22 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Renombrador de Archivos en Lote",
-      "description": "Herramienta web gratuita para renombrar múltiples archivos en lote. Sube archivos, personaliza el nuevo nombre con secuencias numéricas y descarga un .zip con los archivos renombrados.",
+      "name": "Renombrador de Archivos PRO",
+      "description": "Herramienta web gratuita para renombrar archivos en lote con opciones avanzadas como buscar y reemplazar, añadir prefijos/sufijos y cambiar mayúsculas/minúsculas.",
       "applicationCategory": "Utilities",
       "operatingSystem": "All",
       "browserRequirements": "Requires HTML5 and JavaScript",
-      "offers": {
-        "@type": "Offer",
-        "price": "0"
-      },
+      "offers": { "@type": "Offer", "price": "0" },
       "url": "https://hitster.ai/renombrador-archivos",
-      "creator": {
-        "@type": "Organization",
-        "name": "Hitster Ai",
-        "url": "https://studio--hitsterai.us-central1.hosted.app/es"
-      }
+      "creator": { "@type": "Organization", "name": "Hitster Ai", "url": "https://studio--hitsterai.us-central1.hosted.app/es" }
     }
     </script>
 </head>
 <body class="bg-neutral-900 text-neutral-300 flex flex-col min-h-screen">
 
-    <!-- Header -->
     <header class="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center w-full max-w-5xl mx-auto">
         <h1 class="text-lg sm:text-xl font-bold text-center sm:text-left w-full sm:w-auto" data-translate-key="headerTitle">Renombrador de Archivos</h1>
-        <div class="relative mt-4 sm:mt-0 self-start sm:self-auto">
+        <div class="relative mt-4 sm:mt-0 self-end sm:self-auto">
             <button id="language-button" class="bg-neutral-800 border border-neutral-700 text-white text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 p-2.5 w-32 flex justify-between items-center">
                 <span data-translate-key="languageLabel">Lenguaje</span>
                 <i class="fas fa-chevron-down text-xs"></i>
@@ -172,11 +102,8 @@
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-grow flex flex-col items-center justify-center p-4">
-        <div class="w-full max-w-3xl">
-            
-            <!-- File Dropzone -->
+        <div class="w-full max-w-4xl">
             <label for="file-input" id="drop-zone" class="file-input-container flex flex-col items-center justify-center w-full h-56 sm:h-64 border-2 border-neutral-600 border-dashed rounded-lg cursor-pointer bg-neutral-800 hover:bg-neutral-700">
                 <div class="flex flex-col items-center justify-center pt-5 pb-6 text-center">
                     <i class="fas fa-cloud-upload-alt text-4xl text-neutral-500 mb-4" aria-hidden="true"></i>
@@ -186,56 +113,57 @@
                 <input id="file-input" type="file" class="hidden" multiple />
             </label>
 
-            <!-- Renaming Options and File List (hidden by default) -->
             <div id="renaming-section" class="hidden mt-8">
                 <h2 class="text-lg sm:text-xl font-semibold mb-4" data-translate-key="optionsTitle">Opciones de Renombrado</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-neutral-800 p-6 rounded-lg">
-                    <!-- New Base Name -->
-                    <div>
-                        <label for="base-name" class="block mb-2 text-sm font-medium text-neutral-300" data-translate-key="baseNameLabel">Nuevo nombre base</label>
-                        <input type="text" id="base-name" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="ej: Vacaciones-2025">
+                <div class="bg-neutral-800 p-6 rounded-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label for="base-name" class="block mb-2 text-sm font-medium" data-translate-key="baseNameLabel">Nuevo nombre base</label><input type="text" id="base-name" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="ej: Vacaciones-2025"></div>
+                        <div><label for="separator" class="block mb-2 text-sm font-medium" data-translate-key="separatorLabel">Separador</label><input type="text" id="separator" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" value="-"></div>
+                        <div><label for="start-number" class="block mb-2 text-sm font-medium" data-translate-key="startNumberLabel">Iniciar numeración en</label><input type="number" id="start-number" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" value="1" min="0"></div>
+                        <div class="flex items-center pt-0 md:pt-6"><input id="preserve-extension" type="checkbox" checked class="w-4 h-4 text-blue-600 bg-neutral-700 border-neutral-600 rounded focus:ring-blue-600"><label for="preserve-extension" class="ml-2 text-sm font-medium" data-translate-key="preserveExtensionLabel">Conservar extensión</label></div>
                     </div>
-                    <!-- Separator -->
-                    <div>
-                        <label for="separator" class="block mb-2 text-sm font-medium text-neutral-300" data-translate-key="separatorLabel">Separador</label>
-                        <input type="text" id="separator" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" value="-">
-                    </div>
-                    <!-- Numbering Start -->
-                    <div>
-                        <label for="start-number" class="block mb-2 text-sm font-medium text-neutral-300" data-translate-key="startNumberLabel">Iniciar numeración en</label>
-                        <input type="number" id="start-number" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" value="1" min="0">
-                    </div>
-                    <!-- Preserve Extension -->
-                    <div class="flex items-center pt-0 md:pt-6">
-                        <input id="preserve-extension" type="checkbox" checked class="w-4 h-4 text-blue-600 bg-neutral-700 border-neutral-600 rounded focus:ring-blue-600">
-                        <label for="preserve-extension" class="ml-2 text-sm font-medium text-neutral-300" data-translate-key="preserveExtensionLabel">Conservar extensión del archivo</label>
+                </div>
+
+                <div class="mt-4">
+                    <button id="toggle-advanced" class="text-blue-400 hover:text-blue-300 text-sm"><span data-translate-key="showAdvanced">Mostrar Opciones Avanzadas</span> <i class="fas fa-chevron-down text-xs ml-1 transition-transform"></i></button>
+                    <div id="advanced-options" class="bg-neutral-800 p-6 rounded-lg mt-2 max-h-0 opacity-0 overflow-hidden transition-height">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label for="find-text" class="block mb-2 text-sm font-medium" data-translate-key="findLabel">Buscar texto</label><input type="text" id="find-text" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg block w-full p-2.5"></div>
+                            <div><label for="replace-text" class="block mb-2 text-sm font-medium" data-translate-key="replaceLabel">Reemplazar con</label><input type="text" id="replace-text" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg block w-full p-2.5"></div>
+                            <div><label for="prefix-text" class="block mb-2 text-sm font-medium" data-translate-key="prefixLabel">Añadir prefijo</label><input type="text" id="prefix-text" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg block w-full p-2.5"></div>
+                            <div><label for="suffix-text" class="block mb-2 text-sm font-medium" data-translate-key="suffixLabel">Añadir sufijo</label><input type="text" id="suffix-text" class="bg-neutral-700 border border-neutral-600 text-white text-sm rounded-lg block w-full p-2.5"></div>
+                        </div>
+                        <div class="mt-4"><label class="block mb-2 text-sm font-medium" data-translate-key="caseLabel">Cambiar mayúsculas/minúsculas</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="case-change-btn bg-neutral-700 hover:bg-neutral-600 text-xs font-bold py-1 px-3 rounded" data-case="uppercase" data-translate-key="caseUpper">MAYÚSCULAS</button>
+                                <button class="case-change-btn bg-neutral-700 hover:bg-neutral-600 text-xs font-bold py-1 px-3 rounded" data-case="lowercase" data-translate-key="caseLower">minúsculas</button>
+                                <button class="case-change-btn bg-neutral-700 hover:bg-neutral-600 text-xs font-bold py-1 px-3 rounded" data-case="titlecase" data-translate-key="caseTitle">Título</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="mt-6 text-center">
-                    <button id="rename-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300 inline-flex items-center">
-                        <i class="fas fa-file-signature mr-2" aria-hidden="true"></i>
-                        <span data-translate-key="renameButton">Renombrar y Descargar</span>
-                    </button>
-                    <div id="loader" class="hidden loader mx-auto mt-4"></div>
+                    <button id="rename-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition duration-300 inline-flex items-center"><i class="fas fa-file-signature mr-2" aria-hidden="true"></i><span data-translate-key="renameButton">Renombrar y Descargar</span></button>
+                    <div id="progress-container" class="hidden w-full bg-neutral-700 rounded-full h-2.5 mt-4"><div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div></div>
                     <p id="status-text" class="text-sm text-neutral-400 mt-2" aria-live="polite"></p>
                 </div>
 
                 <div class="mt-8">
                     <h3 class="text-lg sm:text-xl font-semibold mb-2" data-translate-key="previewTitle">Vista Previa de Nombres</h3>
                     <p id="file-count" class="text-sm text-neutral-400 mb-4"></p>
-                    <div class="bg-neutral-800 p-2 sm:p-4 rounded-lg max-h-80 overflow-y-auto">
+                    <div class="bg-neutral-800 p-2 sm:p-4 rounded-lg max-h-96 overflow-y-auto">
                         <table class="w-full text-sm text-left text-neutral-400 responsive-table">
                             <thead class="text-xs text-neutral-300 uppercase bg-neutral-700">
                                 <tr>
+                                    <th scope="col" class="px-2 py-3 w-8"></th>
+                                    <th scope="col" class="px-2 py-3 w-16" data-translate-key="previewHeader">Vista</th>
                                     <th scope="col" class="px-6 py-3" data-translate-key="originalNameHeader">Nombre Original</th>
                                     <th scope="col" class="px-6 py-3" data-translate-key="newNameHeader">Nuevo Nombre</th>
                                     <th scope="col" class="px-2 py-3 text-center" data-translate-key="actionsHeader">Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="file-preview-list">
-                                <!-- File previews will be inserted here -->
-                            </tbody>
+                            <tbody id="file-preview-list"></tbody>
                         </table>
                     </div>
                 </div>
@@ -243,17 +171,11 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="text-center p-4 text-xs sm:text-sm text-neutral-500">
         <hr class="border-neutral-700 my-4 max-w-5xl mx-auto">
-        <p>
-            <a href="#" id="privacy-policy-link" class="hover:text-blue-400 underline" data-translate-key="privacyPolicy">Aviso de Privacidad</a> |
-            2025 &copy; Todos los derechos reservados para <a href="https://studio--hitsterai.us-central1.hosted.app/es" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 underline">Hitster Ai</a> | 
-            <a href="mailto:baez@hitster.page" class="hover:text-blue-400 underline" data-translate-key="contactUs">Contáctanos</a>
-        </p>
+        <p><a href="#" id="privacy-policy-link" class="hover:text-blue-400 underline" data-translate-key="privacyPolicy">Aviso de Privacidad</a> | 2025 &copy; Todos los derechos reservados para <a href="https://studio--hitsterai.us-central1.hosted.app/es" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 underline">Hitster Ai</a> | <a href="mailto:baez@hitster.page" class="hover:text-blue-400 underline" data-translate-key="contactUs">Contáctanos</a></p>
     </footer>
 
-    <!-- Privacy Policy Modal -->
     <div id="privacy-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="bg-neutral-800 rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center p-4 sm:p-6 border-b border-neutral-700">
@@ -261,7 +183,7 @@
                 <button id="close-modal" class="text-neutral-400 hover:text-white text-3xl font-bold" aria-label="Cerrar modal">&times;</button>
             </div>
             <div class="p-4 sm:p-6 overflow-y-auto modal-content">
-                <div class="text-neutral-300 text-justify space-y-4">
+                 <div class="text-neutral-300 text-justify space-y-4">
                     <p class="text-sm text-neutral-500">Fecha de última actualización: 23 de junio de 2025</p>
                     <p>Bienvenido a Hitster Ai. Tu privacidad es de suma importancia para nosotros. Este Aviso de Privacidad describe cómo recopilamos, utilizamos, protegemos y compartimos tu información personal cuando visitas y utilizas nuestro sitio web y nuestros servicios. Al utilizar Hitster Ai, aceptas las prácticas descritas en este documento.</p>
                     <h3 class="text-lg font-semibold text-white pt-2">1. Identidad y Domicilio del Responsable</h3>
@@ -291,346 +213,253 @@
         </div>
     </div>
 
-
     <script>
-        // --- DOM Elements ---
-        const dropZone = document.getElementById('drop-zone');
-        const fileInput = document.getElementById('file-input');
-        const renamingSection = document.getElementById('renaming-section');
-        const baseNameInput = document.getElementById('base-name');
-        const separatorInput = document.getElementById('separator');
-        const startNumberInput = document.getElementById('start-number');
-        const preserveExtensionCheckbox = document.getElementById('preserve-extension');
-        const filePreviewList = document.getElementById('file-preview-list');
-        const fileCountEl = document.getElementById('file-count');
-        const renameButton = document.getElementById('rename-button');
-        const languageButton = document.getElementById('language-button');
-        const languageDropdown = document.getElementById('language-dropdown');
-        const langOptions = document.querySelectorAll('.lang-option');
-        const statusText = document.getElementById('status-text');
-        const loader = document.getElementById('loader');
-        const privacyModal = document.getElementById('privacy-modal');
-        const privacyLink = document.getElementById('privacy-policy-link');
-        const closeModalButton = document.getElementById('close-modal');
+    // --- Translations ---
+    const translations = {
+        en: {
+            pageTitle: "Batch File Renamer PRO | Advanced Tool", headerTitle: "File Renamer",
+            dropzoneClick: "Click to upload", dropzoneDrag: "or drag and drop", dropzoneHint: "Any file type",
+            optionsTitle: "Renaming Options", baseNameLabel: "New base name", separatorLabel: "Separator",
+            startNumberLabel: "Start numbering at", preserveExtensionLabel: "Preserve extension",
+            renameButton: "Rename & Download", previewTitle: "Name Preview", originalNameHeader: "Original Name",
+            newNameHeader: "New Name", actionsHeader: "Actions", contactUs: "Contact Us", languageLabel: "Language",
+            privacyPolicy: "Privacy Policy", previewHeader: "Preview",
+            showAdvanced: "Show Advanced Options", hideAdvanced: "Hide Advanced Options",
+            findLabel: "Find text", replaceLabel: "Replace with", prefixLabel: "Add prefix", suffixLabel: "Add suffix",
+            caseLabel: "Change case", caseUpper: "UPPERCASE", caseLower: "lowercase", caseTitle: "Title Case",
+            fileCount: (c) => `${c} files selected`, statusZipping: (p) => `Zipping... ${p}%`,
+            statusReady: "Ready to download!", statusError: "An error occurred.",
+        },
+        es: {
+            pageTitle: "Renombrador de Archivos PRO | Herramienta Avanzada", headerTitle: "Renombrador de Archivos",
+            dropzoneClick: "Haz clic para subir", dropzoneDrag: "o arrastra y suelta", dropzoneHint: "Cualquier tipo de archivo",
+            optionsTitle: "Opciones de Renombrado", baseNameLabel: "Nuevo nombre base", separatorLabel: "Separador",
+            startNumberLabel: "Iniciar numeración en", preserveExtensionLabel: "Conservar extensión",
+            renameButton: "Renombrar y Descargar", previewTitle: "Vista Previa de Nombres", originalNameHeader: "Nombre Original",
+            newNameHeader: "Nuevo Nombre", actionsHeader: "Acciones", contactUs: "Contáctanos", languageLabel: "Lenguaje",
+            privacyPolicy: "Aviso de Privacidad", previewHeader: "Vista",
+            showAdvanced: "Mostrar Opciones Avanzadas", hideAdvanced: "Ocultar Opciones Avanzadas",
+            findLabel: "Buscar texto", replaceLabel: "Reemplazar con", prefixLabel: "Añadir prefijo", suffixLabel: "Añadir sufijo",
+            caseLabel: "Cambiar mayúsculas/minúsculas", caseUpper: "MAYÚSCULAS", caseLower: "minúsculas", caseTitle: "Título",
+            fileCount: (c) => `${c} archivos seleccionados`, statusZipping: (p) => `Comprimiendo... ${p}%`,
+            statusReady: "¡Listo para descargar!", statusError: "Ocurrió un error.",
+        }
+    };
+    
+    // --- DOM Elements ---
+    const dom = {
+        dropZone: document.getElementById('drop-zone'), fileInput: document.getElementById('file-input'),
+        renamingSection: document.getElementById('renaming-section'), baseName: document.getElementById('base-name'),
+        separator: document.getElementById('separator'), startNumber: document.getElementById('start-number'),
+        preserveExtension: document.getElementById('preserve-extension'), filePreviewList: document.getElementById('file-preview-list'),
+        fileCount: document.getElementById('file-count'), renameButton: document.getElementById('rename-button'),
+        languageButton: document.getElementById('language-button'), languageDropdown: document.getElementById('language-dropdown'),
+        statusText: document.getElementById('status-text'), privacyModal: document.getElementById('privacy-modal'),
+        privacyLink: document.getElementById('privacy-policy-link'), closeModal: document.getElementById('close-modal'),
+        toggleAdvanced: document.getElementById('toggle-advanced'), advancedOptions: document.getElementById('advanced-options'),
+        findText: document.getElementById('find-text'), replaceText: document.getElementById('replace-text'),
+        prefixText: document.getElementById('prefix-text'), suffixText: document.getElementById('suffix-text'),
+        progressContainer: document.getElementById('progress-container'), progressBar: document.getElementById('progress-bar'),
+    };
 
-        let selectedFiles = [];
-        let currentLang = 'es'; // Default language
+    let selectedFiles = [];
+    let currentLang = 'es';
+    let imageObjectUrls = [];
 
-        // --- Translation Data ---
-        const translations = {
-            en: {
-                pageTitle: "Batch File Renamer | Free Tool",
-                headerTitle: "File Renamer",
-                dropzoneClick: "Click to upload",
-                dropzoneDrag: "or drag and drop",
-                dropzoneHint: "Any file type",
-                optionsTitle: "Renaming Options",
-                baseNameLabel: "New base name",
-                separatorLabel: "Separator",
-                startNumberLabel: "Start numbering at",
-                preserveExtensionLabel: "Preserve file extension",
-                renameButton: "Rename & Download",
-                previewTitle: "Name Preview",
-                originalNameHeader: "Original Name",
-                newNameHeader: "New Name",
-                actionsHeader: "Actions",
-                contactUs: "Contact Us",
-                languageLabel: "Language",
-                privacyPolicy: "Privacy Policy",
-                fileCount: (count) => `${count} files selected`,
-                statusZipping: "Zipping files, please wait...",
-                statusReady: "Ready to download!",
-                statusError: "An error occurred. Please try again.",
-                statusNoName: "Please provide a base name.",
-            },
-            es: {
-                pageTitle: "Renombrador de Archivos en Lote | Herramienta Gratuita",
-                headerTitle: "Renombrador de Archivos",
-                dropzoneClick: "Haz clic para subir",
-                dropzoneDrag: "o arrastra y suelta",
-                dropzoneHint: "Cualquier tipo de archivo",
-                optionsTitle: "Opciones de Renombrado",
-                baseNameLabel: "Nuevo nombre base",
-                separatorLabel: "Separador",
-                startNumberLabel: "Iniciar numeración en",
-                preserveExtensionLabel: "Conservar extensión del archivo",
-                renameButton: "Renombrar y Descargar",
-                previewTitle: "Vista Previa de Nombres",
-                originalNameHeader: "Nombre Original",
-                newNameHeader: "Nuevo Nombre",
-                actionsHeader: "Acciones",
-                contactUs: "Contáctanos",
-                languageLabel: "Lenguaje",
-                privacyPolicy: "Aviso de Privacidad",
-                fileCount: (count) => `${count} archivos seleccionados`,
-                statusZipping: "Comprimiendo archivos, por favor espera...",
-                statusReady: "¡Listo para descargar!",
-                statusError: "Ocurrió un error. Por favor, inténtalo de nuevo.",
-                statusNoName: "Por favor, introduce un nombre base.",
+    // --- Functions ---
+
+    const setLanguage = (lang) => {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-translate-key]').forEach(el => {
+            const key = el.getAttribute('data-translate-key');
+            const translation = translations[lang]?.[key];
+            if (typeof translation === 'string') {
+                if (el.tagName === 'TITLE') document.title = translation; else el.textContent = translation;
             }
-        };
+        });
+        updatePreview();
+    };
 
-        // --- Functions ---
+    const getFileExtension = (filename) => filename.slice((filename.lastIndexOf(".") - 1 >>> 0) + 1);
+    const getFileNameWithoutExtension = (filename) => {
+        const ext = getFileExtension(filename);
+        return ext ? filename.slice(0, -ext.length - 1) : filename;
+    };
 
-        /**
-         * Applies the selected language to the UI.
-         */
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-            document.querySelectorAll('[data-translate-key]').forEach(element => {
-                const key = element.getAttribute('data-translate-key');
-                if (translations[lang] && translations[lang][key]) {
-                     // Handle function-based translations for dynamic content
-                    if (typeof translations[lang][key] === 'function') {
-                        // We need a context for functions, like file count.
-                        // For now, only update static text.
-                        if (key !== 'fileCount') {
-                           element.textContent = translations[lang][key]();
-                        }
-                    } else {
-                        if(element.tagName === 'TITLE') {
-                            document.title = translations[lang][key];
-                        } else {
-                            element.textContent = translations[lang][key];
-                        }
-                    }
-                }
-            });
-            updatePreview(); // Re-render preview with new language headers
+    const generateNewName = (originalName, index) => {
+        let name = getFileNameWithoutExtension(originalName);
+        const ext = getFileExtension(originalName);
+
+        // Advanced options
+        const find = dom.findText.value;
+        if (find) name = name.replace(new RegExp(find, 'g'), dom.replaceText.value);
+        
+        const activeCaseBtn = document.querySelector('.case-change-btn.active');
+        if (activeCaseBtn) {
+            const caseType = activeCaseBtn.dataset.case;
+            if (caseType === 'uppercase') name = name.toUpperCase();
+            if (caseType === 'lowercase') name = name.toLowerCase();
+            if (caseType === 'titlecase') name = name.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+        }
+        
+        name = `${dom.prefixText.value}${name}${dom.suffixText.value}`;
+
+        // Basic options
+        const base = dom.baseName.value.trim();
+        const number = (parseInt(dom.startNumber.value, 10) || 0) + index;
+        if (base) {
+            name = `${base}${dom.separator.value}${number.toString().padStart(3, '0')}`;
+        }
+        
+        return dom.preserveExtension.checked && ext ? `${name}.${ext}` : name;
+    };
+
+    const updatePreview = () => {
+        imageObjectUrls.forEach(URL.revokeObjectURL);
+        imageObjectUrls = [];
+        
+        dom.filePreviewList.innerHTML = '';
+        if (selectedFiles.length === 0) {
+            dom.renamingSection.classList.add('hidden');
+            return;
         }
 
-        /**
-         * Gets the extension from a filename.
-         * @param {string} filename - The original filename.
-         * @returns {string} The file extension (e.g., ".txt").
-         */
-        function getFileExtension(filename) {
-            return filename.slice((filename.lastIndexOf(".") - 1 >>> 0) + 1);
-        }
+        dom.renamingSection.classList.remove('hidden');
+        dom.fileCount.textContent = translations[currentLang].fileCount(selectedFiles.length);
 
-        /**
-         * Generates the new filename based on user options.
-         * @param {string} originalName - The original filename.
-         * @param {number} index - The index of the file in the list.
-         * @returns {string} The newly generated filename.
-         */
-        function generateNewName(originalName, index) {
-            const baseName = baseNameInput.value.trim();
-            const separator = separatorInput.value;
-            const startNumber = parseInt(startNumberInput.value, 10) || 0;
-            const preserveExtension = preserveExtensionCheckbox.checked;
+        selectedFiles.forEach((file, index) => {
+            const newName = generateNewName(file.name, index);
+            const row = document.createElement('tr');
+            row.className = 'file-row bg-neutral-800 border-b border-neutral-700 md:border-b-0';
+            row.dataset.id = file.name;
 
-            const number = (startNumber + index).toString().padStart(3, '0');
-            
-            let newName = `${baseName}${separator}${number}`;
-
-            if (preserveExtension) {
-                const extension = getFileExtension(originalName);
-                if (extension) {
-                    newName += `.${extension}`;
-                }
-            }
-            return newName;
-        }
-
-        /**
-         * Updates the file preview list in the UI.
-         */
-        function updatePreview() {
-            filePreviewList.innerHTML = ''; // Clear existing list
-            const lang = currentLang;
-
-            if (selectedFiles.length === 0) {
-                renamingSection.classList.add('hidden');
-                return;
+            let previewHtml = `<i class="fas fa-file-alt text-neutral-500"></i>`;
+            if (file.type.startsWith('image/')) {
+                const url = URL.createObjectURL(file);
+                imageObjectUrls.push(url);
+                previewHtml = `<img src="${url}" alt="${file.name}" class="w-10 h-10 object-cover rounded-md">`;
             }
 
-            renamingSection.classList.remove('hidden');
-            fileCountEl.textContent = translations[lang].fileCount(selectedFiles.length);
+            row.innerHTML = `
+                <td class="px-2 py-2 text-center drag-cell"><span class="drag-handle text-neutral-500 hover:text-white"><i class="fas fa-grip-vertical"></i></span></td>
+                <td class="px-2 py-2 w-16" data-label="${translations[currentLang].previewHeader}">${previewHtml}</td>
+                <td class="px-6 py-4 font-medium text-neutral-200 whitespace-nowrap overflow-hidden text-ellipsis" title="${file.name}" data-label="${translations[currentLang].originalNameHeader}">${file.name}</td>
+                <td class="px-6 py-4 overflow-hidden text-ellipsis" title="${newName}" data-label="${translations[currentLang].newNameHeader}">${newName}</td>
+                <td class="px-2 py-4 text-center actions-cell"><button class="remove-file-btn text-neutral-400 hover:text-red-500 transition-colors" data-index="${index}" aria-label="Remove ${file.name}"><i class="fas fa-trash-alt"></i></button></td>
+            `;
+            dom.filePreviewList.appendChild(row);
+        });
+    };
+    
+    const handleFiles = (files) => { selectedFiles = [...files]; updatePreview(); };
 
+    const downloadRenamedFiles = async () => {
+        const lang = currentLang;
+        if (selectedFiles.length === 0) return;
+
+        dom.statusText.textContent = '';
+        dom.statusText.classList.remove('text-red-400', 'text-green-400');
+        dom.progressContainer.classList.remove('hidden');
+        dom.progressBar.style.width = '0%';
+        dom.renameButton.disabled = true;
+
+        try {
+            const zip = new JSZip();
             selectedFiles.forEach((file, index) => {
                 const newName = generateNewName(file.name, index);
-                const originalName = file.name;
-
-                const row = document.createElement('tr');
-                row.className = 'bg-neutral-800 border-b border-neutral-700 md:border-b-0';
-                
-                const originalCell = document.createElement('td');
-                originalCell.className = 'px-6 py-4 font-medium text-neutral-200 whitespace-nowrap overflow-hidden text-ellipsis';
-                originalCell.textContent = originalName;
-                originalCell.title = originalName;
-                originalCell.setAttribute('data-label', translations[lang].originalNameHeader);
-                
-                const newCell = document.createElement('td');
-                newCell.className = 'px-6 py-4 overflow-hidden text-ellipsis';
-                newCell.textContent = newName;
-                newCell.title = newName;
-                newCell.setAttribute('data-label', translations[lang].newNameHeader);
-
-                const actionsCell = document.createElement('td');
-                actionsCell.className = 'px-2 py-4 text-center actions-cell';
-                
-                const removeBtn = document.createElement('button');
-                removeBtn.className = 'remove-file-btn text-neutral-400 hover:text-red-500 transition-colors';
-                removeBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
-                removeBtn.dataset.index = index;
-                removeBtn.setAttribute('aria-label', `Remove ${originalName}`);
-
-                actionsCell.appendChild(removeBtn);
-                row.appendChild(originalCell);
-                row.appendChild(newCell);
-                row.appendChild(actionsCell);
-                filePreviewList.appendChild(row);
+                zip.file(newName, file);
             });
-        }
 
-        /**
-         * Removes a file from the selection and updates the UI.
-         * @param {number} index - The index of the file to remove.
-         */
-        function removeFile(index) {
-            selectedFiles.splice(index, 1);
-            // If all files are removed, reset the file input so they can be added again
-            if (selectedFiles.length === 0) {
-                fileInput.value = '';
-            }
+            const zipBlob = await zip.generateAsync({ type: 'blob' }, (metadata) => {
+                const percent = Math.round(metadata.percent);
+                dom.progressBar.style.width = `${percent}%`;
+                dom.statusText.textContent = translations[lang].statusZipping(percent);
+            });
+
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(zipBlob);
+            a.download = `${dom.baseName.value.trim() || 'renamed_files'}.zip`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            dom.statusText.textContent = translations[lang].statusReady;
+            dom.statusText.classList.add('text-green-400');
+        } catch (error) {
+            console.error("Zip Error:", error);
+            dom.statusText.textContent = translations[lang].statusError;
+            dom.statusText.classList.add('text-red-400');
+        } finally {
+            setTimeout(() => dom.progressContainer.classList.add('hidden'), 2000);
+            dom.renameButton.disabled = false;
+        }
+    };
+    
+    // --- Event Listeners ---
+    ['dragover', 'dragleave', 'drop'].forEach(eventName => dom.dropZone.addEventListener(eventName, e => e.preventDefault()));
+    dom.dropZone.addEventListener('dragover', () => dom.dropZone.classList.add('drag-over'));
+    dom.dropZone.addEventListener('dragleave', () => dom.dropZone.classList.remove('drag-over'));
+    dom.dropZone.addEventListener('drop', e => { dom.dropZone.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+    dom.fileInput.addEventListener('change', () => handleFiles(dom.fileInput.files));
+    
+    const inputsToUpdate = [dom.baseName, dom.separator, dom.startNumber, dom.preserveExtension, dom.findText, dom.replaceText, dom.prefixText, dom.suffixText];
+    inputsToUpdate.forEach(input => input.addEventListener('input', updatePreview));
+    
+    document.querySelectorAll('.case-change-btn').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) {
+            btn.classList.remove('active', 'bg-blue-600');
+            btn.classList.add('bg-neutral-700');
+        } else {
+            document.querySelectorAll('.case-change-btn').forEach(b => {
+                b.classList.remove('active', 'bg-blue-600');
+                b.classList.add('bg-neutral-700');
+            });
+            btn.classList.add('active', 'bg-blue-600');
+            btn.classList.remove('bg-neutral-700');
+        }
+        updatePreview();
+    }));
+
+    dom.renameButton.addEventListener('click', downloadRenamedFiles);
+
+    dom.filePreviewList.addEventListener('click', (e) => {
+        const removeBtn = e.target.closest('.remove-file-btn');
+        if (removeBtn) {
+            selectedFiles.splice(parseInt(removeBtn.dataset.index, 10), 1);
+            if (selectedFiles.length === 0) dom.fileInput.value = '';
             updatePreview();
         }
+    });
 
-        /**
-         * Handles file selection (from input or drag-and-drop).
-         * @param {FileList} files - The list of files to process.
-         */
-        function handleFiles(files) {
-            selectedFiles = [...files];
+    dom.toggleAdvanced.addEventListener('click', () => {
+        const isHidden = dom.advancedOptions.classList.contains('max-h-0');
+        dom.advancedOptions.classList.toggle('max-h-0', !isHidden);
+        dom.advancedOptions.classList.toggle('max-h-96', isHidden);
+        dom.advancedOptions.classList.toggle('opacity-0', !isHidden);
+        dom.advancedOptions.classList.toggle('opacity-100', isHidden);
+        dom.toggleAdvanced.querySelector('i').classList.toggle('rotate-180');
+        dom.toggleAdvanced.querySelector('span').textContent = translations[currentLang][isHidden ? 'hideAdvanced' : 'showAdvanced'];
+    });
+
+    dom.languageButton.addEventListener('click', () => dom.languageDropdown.classList.toggle('hidden'));
+    document.querySelectorAll('.lang-option').forEach(opt => opt.addEventListener('click', e => { e.preventDefault(); setLanguage(e.target.dataset.lang); dom.languageDropdown.classList.add('hidden'); }));
+    window.addEventListener('click', e => { if (!dom.languageButton.contains(e.target)) dom.languageDropdown.classList.add('hidden'); });
+
+    dom.privacyLink.addEventListener('click', e => { e.preventDefault(); dom.privacyModal.classList.remove('hidden'); });
+    dom.closeModal.addEventListener('click', () => dom.privacyModal.classList.add('hidden'));
+    dom.privacyModal.addEventListener('click', e => { if (e.target === dom.privacyModal) dom.privacyModal.classList.add('hidden'); });
+    
+    new Sortable(dom.filePreviewList, {
+        animation: 150,
+        handle: '.drag-handle',
+        ghostClass: 'sortable-ghost',
+        onEnd: (evt) => {
+            const movedItem = selectedFiles.splice(evt.oldIndex, 1)[0];
+            selectedFiles.splice(evt.newIndex, 0, movedItem);
             updatePreview();
         }
-        
-        /**
-         * Downloads the renamed files as a zip archive.
-         */
-        async function downloadRenamedFiles() {
-            const lang = currentLang;
-            if (baseNameInput.value.trim() === '') {
-                statusText.textContent = translations[lang].statusNoName;
-                statusText.classList.remove('text-green-400');
-                statusText.classList.add('text-red-400');
-                return;
-            }
+    });
 
-            statusText.textContent = translations[lang].statusZipping;
-            statusText.classList.remove('text-red-400', 'text-green-400');
-            loader.classList.remove('hidden');
-            renameButton.disabled = true;
-
-            try {
-                const zip = new JSZip();
-                selectedFiles.forEach((file, index) => {
-                    const newName = generateNewName(file.name, index);
-                    zip.file(newName, file);
-                });
-
-                const zipBlob = await zip.generateAsync({ type: 'blob' });
-                const downloadUrl = URL.createObjectURL(zipBlob);
-                const a = document.createElement('a');
-                a.href = downloadUrl;
-                a.download = `${baseNameInput.value.trim() || 'renamed_files'}.zip`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(downloadUrl);
-                
-                statusText.textContent = translations[lang].statusReady;
-                statusText.classList.add('text-green-400');
-            } catch (error) {
-                console.error("Error creating zip file:", error);
-                statusText.textContent = translations[lang].statusError;
-                statusText.classList.add('text-red-400');
-            } finally {
-                loader.classList.add('hidden');
-                renameButton.disabled = false;
-            }
-        }
-
-
-        // --- Event Listeners ---
-
-        // Drag and Drop
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('drag-over');
-        });
-        dropZone.addEventListener('dragleave', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('drag-over');
-        });
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('drag-over');
-            handleFiles(e.dataTransfer.files);
-        });
-        fileInput.addEventListener('change', () => handleFiles(fileInput.files));
-
-        // Renaming options
-        [baseNameInput, separatorInput, startNumberInput, preserveExtensionCheckbox].forEach(input => {
-            input.addEventListener('input', updatePreview);
-        });
-
-        // Rename button
-        renameButton.addEventListener('click', downloadRenamedFiles);
-
-        // Remove file button (using event delegation)
-        filePreviewList.addEventListener('click', (e) => {
-            const removeBtn = e.target.closest('.remove-file-btn');
-            if (removeBtn) {
-                const indexToRemove = parseInt(removeBtn.dataset.index, 10);
-                removeFile(indexToRemove);
-            }
-        });
-
-        // Language dropdown
-        languageButton.addEventListener('click', () => {
-            languageDropdown.classList.toggle('hidden');
-            languageButton.classList.toggle('open');
-        });
-
-        langOptions.forEach(option => {
-            option.addEventListener('click', (e) => {
-                e.preventDefault();
-                setLanguage(e.target.dataset.lang);
-                languageDropdown.classList.add('hidden');
-                languageButton.classList.remove('open');
-            });
-        });
-
-        // Close dropdown when clicking outside
-        window.addEventListener('click', (e) => {
-            if (!languageButton.contains(e.target) && !languageDropdown.contains(e.target)) {
-                languageDropdown.classList.add('hidden');
-                languageButton.classList.remove('open');
-            }
-        });
-        
-        // Modal listeners
-        privacyLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            privacyModal.classList.remove('hidden');
-        });
-
-        closeModalButton.addEventListener('click', () => {
-            privacyModal.classList.add('hidden');
-        });
-
-        privacyModal.addEventListener('click', (e) => {
-            if (e.target === privacyModal) {
-                privacyModal.classList.add('hidden');
-            }
-        });
-
-
-        // Initial language setup
-        setLanguage(currentLang);
+    setLanguage(currentLang);
     </script>
 </body>
 </html>
